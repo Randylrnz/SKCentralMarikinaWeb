@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { db, storage } from "@/app/Firebase/firebase";
 import { addDoc, collection } from "firebase/firestore";
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
-import { v4 as uuidv4 } from 'uuid'; // To generate unique file names
 import Navbar from "@/app/Components/Navbar"; // Import the Navbar
 import RequireAuth from "@/app/Components/RequireAuth"; // Import RequireAuth component
 
@@ -88,7 +87,7 @@ const CreateAnnouncement = () => {
       // 1. If there's a file, upload it to Firebase Storage
       if (file) {
         // Create a unique file name to prevent overwrites
-        const imageRef = ref(storage, `announcements/${file.name + uuidv4()}`);
+        const imageRef = ref(storage, `announcements/${file.name + Date.now()}`);
         const snapshot = await uploadBytes(imageRef, file);
         imageUrl = await getDownloadURL(snapshot.ref);
       }
